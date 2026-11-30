@@ -10,6 +10,7 @@ TagManager:
   - Gate
   - Wall
   - Projectile
+  - ShopItem
   layers:
   - Default
   - TransparentFX

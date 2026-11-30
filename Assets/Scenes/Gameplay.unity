@@ -328,7 +328,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Energy: 100
   MaxEnergy: 100
-  Money: 0
+  Money: 100
+  Stage: 1
   CurrentRoomReference: {fileID: 0}
 --- !u!1001 &270241961
 PrefabInstance:
