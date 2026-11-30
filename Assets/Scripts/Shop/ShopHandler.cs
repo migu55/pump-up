@@ -11,6 +11,9 @@ public class ShopHandler : MonoBehaviour
     [SerializeField]
     GameObject shopUIReference;
 
+    [SerializeField]
+    private GameObject shopItemPrefab; 
+
     bool isPlayerInTrigger = false;
 
     private void Awake()
@@ -51,8 +54,25 @@ public class ShopHandler : MonoBehaviour
     {
         Dictionary<string, float> puRef = GameManager.Instance.Upgrades;
 
-        string randomKey = puRef.Keys.ElementAt(Random.Range(0, puRef.Count));
-        float randomUpgradeAmount = Random.Range(10, 31) / 100f;
+        foreach (Vector3 itemPos in Constants.LocalShopItemPositions)
+        {
+            string randomKey = puRef.Keys.ElementAt(Random.Range(0, puRef.Count));
+            float randomUpgradeAmount = Random.Range(10, 31) / 100f;
+
+            GameObject itemEntity = Instantiate(shopItemPrefab, shopUIReference.transform);
+            itemEntity.transform.localPosition = itemPos;
+            ShopItem si = itemEntity.GetComponent<ShopItem>();
+            si.itemProperty = randomKey;
+            si.itemValue = randomUpgradeAmount;
+
+            int rootPrice = GameManager.Instance.Stage * Constants.BaseItemPrice;
+
+            si.itemPrice = Random.Range(rootPrice - Constants.BaseItemRange, rootPrice + Constants.BaseItemRange);
+
+            si.notUpdated = true;
+        }
+
+        
     }
 
     private void Update()

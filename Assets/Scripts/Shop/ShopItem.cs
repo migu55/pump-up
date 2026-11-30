@@ -7,7 +7,7 @@ public class ShopItem : MonoBehaviour
     public string itemProperty;
     public float itemValue;
     public int itemPrice;
-    bool notUpdated = false;
+    public bool notUpdated = false;
 
     public float Health = 100.0f;
 
@@ -24,6 +24,7 @@ public class ShopItem : MonoBehaviour
     {
         if (GameManager.Instance.ApplyUpgrade(itemProperty, itemValue))
         {
+            GameManager.Instance.Money -= itemPrice;
             Destroy(gameObject);
         } else
         {

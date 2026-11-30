@@ -49,6 +49,8 @@ public class Room : MonoBehaviour
         if (roomType == RoomType.Shop)
         {
             transform.GetChild(4).gameObject.SetActive(true);
+            ShopHandler sh = transform.GetChild(4).gameObject.GetComponent<ShopHandler>();
+            sh.GenerateShopItems();
         }
 
         
