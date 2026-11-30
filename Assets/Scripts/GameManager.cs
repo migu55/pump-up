@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -5,6 +6,9 @@ public class GameManager : MonoBehaviour
     public float Energy = 100.0f;
     public float MaxEnergy = 100.0f;
     public int Money = 0;
+    public int Stage = 1;
+
+    public Dictionary<string, float> Upgrades = new Dictionary<string, float>();
 
     public Room CurrentRoomReference = null;
 
@@ -24,6 +28,58 @@ public class GameManager : MonoBehaviour
 
         // Optional: Keep the singleton alive across scene changes
         DontDestroyOnLoad(gameObject);
+
+        // Instantiate the Upgrades dictionary with default values
+        Upgrades["Weapon Damage"] = 1;
+        Upgrades["Weapon Reload"] = 1;
+        Upgrades["Max Energy"] = 1;
+        Upgrades["Player Speed"] = 1;
+        Upgrades["Parry Window"] = 1;
+    }
+
+    public bool ApplyUpgrade(string upgrade, float amount)
+    {
+        if (Upgrades.ContainsKey(upgrade))
+        {
+            Upgrades[upgrade] += amount;
+
+            switch (upgrade)
+            {
+                // case "Weapon Damage" // has to be handled in the weapon script
+                case "Weapon Reload":
+                    // Assuming you have a reference to the weapon script
+                    Weapon weapon = FindAnyObjectByType<Weapon>();
+                    if (weapon != null)
+                    {
+                        weapon.reloadTime *= Upgrades[upgrade];
+                    }
+                    break;
+                case "Max Energy":
+                    MaxEnergy *= Upgrades[upgrade];
+                    Energy = Mathf.Clamp(Energy, 0, MaxEnergy);
+                    break;
+                case "Player Speed":
+                    PlayerController playerController = FindAnyObjectByType<PlayerController>();
+                    if (playerController != null)
+                    {
+                        playerController.runSpeed *= Upgrades[upgrade];
+                    }
+                    break;
+                case "Parry Window":
+                    ParryTriggerHandler parryHandler = FindAnyObjectByType<ParryTriggerHandler>();
+                    if (parryHandler != null)
+                    {
+                        parryHandler.parryDuration *= Upgrades[upgrade];
+                    }
+                    break;
+            }
+            return true;
+        }
+        else
+        {
+            Debug.LogWarning($"Upgrade '{upgrade}' does not exist.");
+            return false;
+        }
     }
 
     public void AddEnergy(float energy)

@@ -1,7 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ShopTriggerHandler : MonoBehaviour
+public class ShopHandler : MonoBehaviour
 {
     PlayerInput playerInput;
     InputAction interactAction;
@@ -43,6 +45,14 @@ public class ShopTriggerHandler : MonoBehaviour
             shopUIReference.SetActive(false);
             isPlayerInTrigger = false;
         }
+    }
+
+    public void GenerateShopItems()
+    {
+        Dictionary<string, float> puRef = GameManager.Instance.Upgrades;
+
+        string randomKey = puRef.Keys.ElementAt(Random.Range(0, puRef.Count));
+        float randomUpgradeAmount = Random.Range(10, 31) / 100f;
     }
 
     private void Update()

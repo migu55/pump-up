@@ -6,7 +6,8 @@ public class PlayerController : MonoBehaviour
     private PlayerInput playerActions;
     private InputAction movement, focusMode;
 
-
+    public float walkSpeed = 2.5f;
+    public float runSpeed = 7.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -32,6 +33,6 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         Vector2 moveVector = movement.ReadValue<Vector2>();
-        rb.linearVelocity = moveVector * (focusMode.IsPressed() ? 2.5f : 7.5f);
+        rb.linearVelocity = moveVector * (focusMode.IsPressed() ? walkSpeed : runSpeed);
     }
 }

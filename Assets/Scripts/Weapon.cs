@@ -1,4 +1,5 @@
 using NUnit.Framework.Internal;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -18,6 +19,9 @@ public abstract class Weapon : MonoBehaviour
     private Transform pivot;
 
     public float rotationSpeed = 1000.0f;
+
+    public float reloadTime = 0.3f;
+    public bool readyToFire = true;
 
     [SerializeField]
     private Projectile projectile;
@@ -44,15 +48,16 @@ public abstract class Weapon : MonoBehaviour
         fireAction.Disable();
     }
 
-    public virtual void Fire(InputAction.CallbackContext obj)
+    private IEnumerator FireCoroutine()
     {
-
+        readyToFire = false;
         Quaternion rotation = Quaternion.FromToRotation(gameObject.transform.position, crosshairWorldPosition);
         rotation.x = 0;
         rotation.y = 0;
 
         Projectile proj = Instantiate(projectile, gameObject.transform.position, rotation);
         proj.IsPlayerOwned = true;
+        proj.Damage *= GameManager.Instance.Upgrades["Weapon Damage"];
 
         Vector3 direction = crosshairWorldPosition - gameObject.transform.position;
         //Debug.Log("Src:" + gameObject.transform.position);
@@ -60,6 +65,16 @@ public abstract class Weapon : MonoBehaviour
         //Debug.Log("Dir:" + direction);
         Vector2 nDireciton = direction.normalized;
         projectile.velocity = nDireciton * ProjectileSpeed; //handle projectile speed later
+        yield return new WaitForSeconds(reloadTime);
+        readyToFire = true;
+    }
+
+    public virtual void Fire(InputAction.CallbackContext obj)
+    {
+        if (readyToFire)
+        {
+            StartCoroutine(FireCoroutine());
+        }
     }
 
     private void RotateToCrosshair()

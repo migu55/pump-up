@@ -67,7 +67,15 @@ public abstract class Projectile : MonoBehaviour
                 {
                     Destroy(gameObject);
                 }
-            }
+            } else
+            {
+                Destroy(gameObject);
+            }    
+        }
+
+        if (collision.gameObject.tag == "ShopItem" && IsPlayerOwned)
+        {
+            collision.gameObject.GetComponent<ShopItem>().Health -= Damage;
 
             Destroy(gameObject);
         }
