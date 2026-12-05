@@ -64,7 +64,7 @@ public abstract class Weapon : MonoBehaviour
         //Debug.Log("Dest:" + dest);
         //Debug.Log("Dir:" + direction);
         Vector2 nDireciton = direction.normalized;
-        projectile.velocity = nDireciton * ProjectileSpeed; //handle projectile speed later
+        proj.velocity = nDireciton * ProjectileSpeed; //handle projectile speed later
         yield return new WaitForSeconds(reloadTime);
         readyToFire = true;
     }

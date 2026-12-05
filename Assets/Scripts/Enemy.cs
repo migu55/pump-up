@@ -18,13 +18,14 @@ public abstract class Enemy : MonoBehaviour
 
     public bool IsRanged;
     public float RangedFollowDistance;
+    public float ProjectileSpeed = 20.0f;
 
     public bool CanMove = true;
     public bool CanAttack = true;
 
     public float MinimumAttackRange = 2.0f;
 
-    private Transform playerPosition;
+    protected Transform playerPosition;
 
     [SerializeField]
     private GameObject ExperienceOrbPrefab;
@@ -43,7 +44,7 @@ public abstract class Enemy : MonoBehaviour
     private NavMeshAgent navMeshAgent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.speed = Speed;
@@ -147,7 +148,7 @@ public abstract class Enemy : MonoBehaviour
             }
         }
     }
-    private IEnumerator AttackCoroutine()
+    public virtual IEnumerator AttackCoroutine()
     {
         CanAttack = false;
         // Implement lunge attack logic here
