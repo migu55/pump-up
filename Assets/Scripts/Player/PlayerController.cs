@@ -1,3 +1,4 @@
+using Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
@@ -15,7 +16,15 @@ public class PlayerController : MonoBehaviour
         playerActions = new PlayerInput();
         movement = playerActions.Gameplay.Movement;
         focusMode = playerActions.Gameplay.Focus;
-       
+
+        
+    }
+
+    private void Start()
+    {
+        CinemachineVirtualCamera virtualCamera = FindFirstObjectByType<CinemachineVirtualCamera>();
+        Debug.Log(virtualCamera != null);
+        virtualCamera.Follow = transform.GetChild(0).transform;
     }
 
     private void OnEnable()

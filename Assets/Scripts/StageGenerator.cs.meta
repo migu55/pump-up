@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: bb2666bbaf22e24449909a20c9953ce2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - roomPrefab: {fileID: 3232803528039876500, guid: fcd61ba43fc4f3f41b28a7ab32aeba2f, type: 3}
+  - corridorPrefab: {fileID: 8989205971115663104, guid: 4cb4a71d0cc4a0a4e8cd6521d3f40c68, type: 3}
+  - cornerPrefab: {fileID: 8989205971115663104, guid: d3b01a6a7aeb47648bccfa40eb3989da, type: 3}
+  - junctionTPrefab: {fileID: 8989205971115663104, guid: 75584e47368ea314e9c8716f3aba7db6, type: 3}
+  - junctionCrossPrefab: {fileID: 8989205971115663104, guid: eb0a682ee24dc824ab0331f63d608225, type: 3}
+  - corridorParent: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

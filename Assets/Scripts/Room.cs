@@ -17,29 +17,36 @@ public class Room : MonoBehaviour
     public int enemiesSpawned = 0;
     public int enemiesCleared = 0;
 
+    [SerializeField]
+    private GameObject playerPrefab;
+
     public bool isCleared;
     public bool isActive;
-    private Gate[] gates;
     private Spawner[] spawners;
 
     [SerializeField]
     public RoomType roomType;
 
+    [Header("Room Connections")]
+    public Gate[] gates;
+    public List<Gate> connectedGates = new List<Gate>();
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Initialize()
     {
+        gates = GetComponentsInChildren<Gate>(true);
 
         if (roomType == RoomType.Shop || roomType == RoomType.Spawn)
         {
             isCleared = true;
         }
 
-        if (roomType == RoomType.Shop || roomType == RoomType.Combat)
-        {
-            gates = transform.GetChild(1).transform.GetComponentsInChildren<Gate>(true)
-           .Where(gate => gate.AlwaysActive == false).ToArray();
-        }
+        //if (roomType == RoomType.Shop || roomType == RoomType.Combat)
+        //{
+        //    gates = transform.GetChild(1).transform.GetComponentsInChildren<Gate>(true)
+        //   .Where(gate => gate.AlwaysActive == false).ToArray();
+        //}
 
         if (roomType == RoomType.Combat)
         {
@@ -53,14 +60,35 @@ public class Room : MonoBehaviour
             sh.GenerateShopItems();
         }
 
-        
+        if (roomType == RoomType.Spawn)
+        {
+            Instantiate(playerPrefab, transform.position, Quaternion.identity);
+        }
+    }
+
+    public void FixGates()
+    {
+        foreach (var gate in gates)
+        {
+
+            if (connectedGates.Contains(gate))
+            {
+                gate.AlwaysActive = false;
+            }
+
+            if (gate.AlwaysActive)
+                gate.gameObject.SetActive(true);
+            else
+                gate.gameObject.SetActive(false);
+        }
     }
 
     private void LockDoors()
     {
         foreach (var gate in gates)
         {
-            gate.gameObject.SetActive(true);
+            if (!gate.AlwaysActive)
+                gate.gameObject.SetActive(true);
         }
     }
 
@@ -68,7 +96,8 @@ public class Room : MonoBehaviour
     {
         foreach (var gate in gates)
         {
-            gate.gameObject.SetActive(false);
+            if (!gate.AlwaysActive)
+                gate.gameObject.SetActive(false);
         }
     }
 

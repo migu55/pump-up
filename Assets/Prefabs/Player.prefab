@@ -33,9 +33,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8392000762805469191}
   - {fileID: 4023328964593872706}
   - {fileID: 4066530811249658168}
-  - {fileID: 8392000762805469191}
   - {fileID: 8684509456877893749}
   - {fileID: 1546913213475636554}
   m_Father: {fileID: 0}
@@ -184,6 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e47055150caa6364f89251b6ce3829bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  walkSpeed: 2.5
+  runSpeed: 7.5
 --- !u!1 &4798471169556807716
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,6 +325,8 @@ MonoBehaviour:
   ProjectileSpeed: 30
   pivot: {fileID: 4023328964593872706}
   rotationSpeed: 360
+  reloadTime: 0.3
+  readyToFire: 1
   projectile: {fileID: -6737853620184185128, guid: db8e100ea7367e94ba943bae5d2e0d6d, type: 3}
 --- !u!1 &5699381720681198268
 GameObject:
