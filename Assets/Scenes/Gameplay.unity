@@ -682,11 +682,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   musicEvent:
     Guid:
-      Data1: -379290783
-      Data2: 1256422425
-      Data3: -1046619984
-      Data4: -1626236781
-    Path: event:/Music/Nature
+      Data1: -2127015106
+      Data2: 1145317170
+      Data3: -1348563551
+      Data4: -458503179
+    Path: event:/Music/Water
   startingRoomType: 1
   transitionSpeed: 0.75
 --- !u!1 &1042664144
