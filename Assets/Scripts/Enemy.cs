@@ -41,7 +41,7 @@ public abstract class Enemy : MonoBehaviour
     private MeleeTriggerHandler meleeTriggerHandler;
     public float MeleeDamage = 5.0f;
 
-    private NavMeshAgent navMeshAgent;
+    protected NavMeshAgent navMeshAgent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected virtual void Start()
@@ -126,9 +126,21 @@ public abstract class Enemy : MonoBehaviour
         // Implement movement logic here
         if (CanMove)
         {
-            if (!IsRanged)
+            if (FollowsPlayer)
             {
-                navMeshAgent.destination = playerPosition.position;
+                if (IsRanged)
+                {
+                    float distance = Vector2.Distance(transform.position, playerPosition.position);
+                    if (distance > RangedFollowDistance)
+                    {
+                        navMeshAgent.destination = playerPosition.position;
+                    }
+                } else
+                {
+                    navMeshAgent.destination = playerPosition.position;
+                }
+
+                    
             }
 
 

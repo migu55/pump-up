@@ -73,7 +73,7 @@ public class ParryTriggerHandler : MonoBehaviour
 
         if (collision.gameObject.tag == "Projectile" && !collision.gameObject.GetComponent<Projectile>().IsPlayerOwned)
         {
-
+            Debug.Log("Proj Parried");
             //DO YOUR FUNNY TIME STOP HERE
 
             Projectile projectile = collision.gameObject.GetComponent<Projectile>();

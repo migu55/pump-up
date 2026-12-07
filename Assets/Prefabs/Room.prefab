@@ -376,6 +376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   enemyPrefabs:
   - {fileID: 6446248501923651348, guid: f57ed1bcfbd6dfd4caa8936c86845154, type: 3}
+  - {fileID: 6446248501923651348, guid: 1e95ca7e2f69a064684126effe01b68c, type: 3}
   spawnerActive: 0
   spawnerReady: 1
   spawnCooldown: 2
@@ -702,6 +703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   enemyPrefabs:
   - {fileID: 6446248501923651348, guid: f57ed1bcfbd6dfd4caa8936c86845154, type: 3}
+  - {fileID: 6446248501923651348, guid: 1e95ca7e2f69a064684126effe01b68c, type: 3}
   spawnerActive: 0
   spawnerReady: 1
   spawnCooldown: 2
@@ -1138,6 +1140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   enemyPrefabs:
   - {fileID: 6446248501923651348, guid: f57ed1bcfbd6dfd4caa8936c86845154, type: 3}
+  - {fileID: 6446248501923651348, guid: 1e95ca7e2f69a064684126effe01b68c, type: 3}
   spawnerActive: 0
   spawnerReady: 1
   spawnCooldown: 2
@@ -1849,6 +1852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   enemyPrefabs:
   - {fileID: 6446248501923651348, guid: f57ed1bcfbd6dfd4caa8936c86845154, type: 3}
+  - {fileID: 6446248501923651348, guid: 1e95ca7e2f69a064684126effe01b68c, type: 3}
   spawnerActive: 0
   spawnerReady: 1
   spawnCooldown: 2

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8178007459178840555}
   m_Layer: 0
   m_Name: Bullet
-  m_TagString: Untagged
+  m_TagString: Projectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.9559748, g: 0.92893195, b: 0.50203705, a: 1}
+  m_Color: {r: 0.2783019, g: 0.9123622, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -114,7 +114,7 @@ MonoBehaviour:
   PiercingDepth: 0
   MaxPiercingDepth: 3
   texture: {fileID: 2800000, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  velocity: {x: 16.776089, y: 1.4772972}
+  velocity: {x: 0, y: 0}
 --- !u!50 &8989607121081518098
 Rigidbody2D:
   serializedVersion: 5
