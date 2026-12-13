@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class GameManager : MonoBehaviour
     public float MaxEnergy = 100.0f;
     public int Money = 0;
     public int Stage = 1;
+
+    public bool inGameplayScene = true;
+    public bool GamePaused = false;
 
     public Dictionary<string, float> Upgrades = new Dictionary<string, float>();
 
@@ -35,6 +39,21 @@ public class GameManager : MonoBehaviour
         Upgrades["Max Energy"] = 1;
         Upgrades["Player Speed"] = 1;
         Upgrades["Parry Window"] = 1;
+    }
+
+    public void TogglePause()
+    {
+        if (!inGameplayScene) return;
+
+        if (!GamePaused)
+        {
+            GamePaused = true;
+            Time.timeScale = 0f; // Pause the game
+        } else // make sure we only resume if we're at the root menu
+        {
+            GamePaused = false;
+            Time.timeScale = 1f; // Resume the game
+        }
     }
 
     public bool ApplyUpgrade(string upgrade, float amount)
